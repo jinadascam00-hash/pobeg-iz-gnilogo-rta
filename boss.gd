@@ -25,7 +25,7 @@ func _ready():
     face_node.name = "BauerPhotoFace"
     face_node.mesh = face_mesh
     face_node.position = Vector3(0, 2.05, -0.395)
-    face_node.rotation_degrees.y = 180.0
+    face_node.rotation_degrees = Vector3(90.0, 180.0, 0.0)
     var face_material = StandardMaterial3D.new()
     face_material.albedo_texture = load("res://bauer_face_texture.jpg")
     face_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
