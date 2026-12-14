@@ -19,7 +19,7 @@ jobs:
         with:
           lfs: true
 
-            - name: Install Android SDK components
+      - name: Install Android SDK components
         run: |
           SDKMANAGER="$(command -v sdkmanager)"
           SDK_ROOT="$(dirname "$(dirname "$(dirname "$(dirname "$SDKMANAGER")")")")"
