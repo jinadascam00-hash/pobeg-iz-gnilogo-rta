@@ -19,6 +19,11 @@ jobs:
         with:
           lfs: true
 
+      - name: Install Android SDK components
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "build-tools;33.0.2"
+
       - name: Prepare Godot templates
         run: |
           mkdir -p ~/.local/share/godot/export_templates/
@@ -31,6 +36,7 @@ jobs:
 
       - name: Import project
         run: godot --headless --editor --path . --quit
+
       - name: Create debug keystore
         run: |
           mkdir -p build
@@ -43,6 +49,7 @@ jobs:
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000
+
       - name: Build APK
         run: |
           mkdir -p build
@@ -55,4 +62,3 @@ jobs:
           path: build/pobeg-iz-gnilogo-rta.apk
           if-no-files-found: error
           retention-days: 14
-          
