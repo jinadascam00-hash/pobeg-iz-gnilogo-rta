@@ -31,7 +31,18 @@ jobs:
 
       - name: Import project
         run: godot --headless --editor --path . --quit
-
+      - name: Create debug keystore
+        run: |
+          mkdir -p build
+          keytool -genkeypair \
+            -keystore build/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
       - name: Build APK
         run: |
           mkdir -p build
