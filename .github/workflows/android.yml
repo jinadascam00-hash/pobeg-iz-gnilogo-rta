@@ -40,7 +40,19 @@ jobs:
           mkdir -p ~/.config/
           mv /root/.config/godot ~/.config/godot
           mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/4.3.stable
+      - name: Configure Godot Android paths
+        run: |
+          JAVA_PATH="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
 
+          [resource]
+          export/android/android_sdk_path = "/usr/lib/android-sdk"
+          export/android/java_sdk_path = "$JAVA_PATH"
+          EOF
+          echo "Java path: $JAVA_PATH"
+          echo "Android SDK: /usr/lib/android-sdk"
       - name: Check preset
         run: test -f export_presets.cfg
 
