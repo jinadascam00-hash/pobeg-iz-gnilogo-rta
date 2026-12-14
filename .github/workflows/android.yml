@@ -71,7 +71,28 @@ jobs:
             -keyalg RSA \
             -keysize 2048 \
             -validity 10000
+      - name: Diagnose Android setup
+        run: |
+          echo "===== HOME ====="
+          echo "$HOME"
 
+          echo "===== GODOT SETTINGS ====="
+          cat "$HOME/.config/godot/editor_settings-4.tres" || true
+
+          echo "===== ANDROID SDK ====="
+          ls -la /usr/lib/android-sdk
+          ls -la /usr/lib/android-sdk/platforms
+          ls -la /usr/lib/android-sdk/build-tools
+
+          echo "===== JAVA ====="
+          java -version
+          javac -version
+
+          echo "===== GODOT TEMPLATES ====="
+          find "$HOME/.local/share/godot/export_templates" -maxdepth 3 -type f
+
+          echo "===== ANDROID EXPORT CHECK ====="
+          godot --headless --verbose --path . --export-debug "Android" /tmp/test.apk || true
       - name: Build APK
         run: |
           mkdir -p build
